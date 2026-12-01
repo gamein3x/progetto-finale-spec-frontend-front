@@ -1,3 +1,11 @@
+# Retro Videogame Tavern - Final project
+### Deployed at https://gamein3x.github.io/progetto-finale-spec-frontend-front/
+
+This one week project was the final test to be certified in my Web Development class.
+Final evaluation involved presententing the project to the potential client, functionalities and code explanation.
+
+The project uses no external libraries for logic or styles and is entirely custom-made.
+
 #### PROGETTO FINALE spec. FRONTEND: "The Retro Videogame Tavern"
 ### repo: "progetto-finale-spec-frontend-front"
 
@@ -22,11 +30,3 @@ Una SPA che simula l’esperienza di un utente non autenticato, che può:
 # - 5 Sistema di preferiti, sempre accessibile e aggiornabile:
     - L’utente può aggiungere o rimuovere record dai preferiti in qualsiasi momento;
     - I preferiti devono essere consultabili in ogni sezione dell’app (es. tramite una sezione dedicata, un’icona fissa, o una sidebar);
-
-## Deploy (GitHub Pages)
-
-Online su: https://gamein3x.github.io/progetto-finale-spec-frontend-front/
-
-- Ogni push su `main` pubblica il sito tramite `.github/workflows/deploy.yml` (in Settings → Pages la sorgente deve essere "GitHub Actions").
-- In produzione i dati sono statici, presi da `backend/database/*.json`.
-- In locale (`npm run dev`) si usano le API del backend indicate in `.env` con `VITE_API_URL`.
