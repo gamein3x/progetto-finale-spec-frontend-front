@@ -1,6 +1,7 @@
 import { useComparedProducts } from "../context/CompareContext";
 import { Link } from "react-router-dom";
 import useFavorites from "../hooks/useFavorites";
+import getImageUrl from "../utils/getImageUrl";
 import starStill from "../images/star_still.png";
 import starEmpty from "../images/star_empty.png";
 
@@ -10,7 +11,7 @@ export default function HomeProductCard({ product }) {
 
     const backgroundStyle = product.image
         ? {
-            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url("${product.image}")`,
+            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url("${getImageUrl(product.image)}")`,
             backgroundSize: "cover",
             backgroundPosition: "center",
         }

@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useGlobalContext } from '../context/GlobalContext.jsx';
 import { useComparedProducts } from '../context/CompareContext';
 import useFavorites from '../hooks/useFavorites';
+import getImageUrl from '../utils/getImageUrl';
 import { useState, useEffect } from 'react';
 import starStill from "../images/star_still.png";
 import starEmpty from "../images/star_empty.png";
@@ -33,7 +34,7 @@ export default function DetailPage() {
 
     const backgroundStyle = product.image
         ? {
-            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url("${product.image}")`,
+            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url("${getImageUrl(product.image)}")`,
             backgroundSize: "cover",
             backgroundPosition: "center",
         }

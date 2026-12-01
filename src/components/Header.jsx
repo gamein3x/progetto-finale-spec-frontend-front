@@ -7,6 +7,9 @@ import Modal from './Modal';
 import CompareProducts from './CompareProducts';
 
 import buttonImg from '../images/button_img.png';
+import logoMain from '../images/logo_img_main.png';
+import logoSecondary from '../images/logo_img_secondary.png';
+import searchIcon from '../images/search_icon.jpg';
 import starStill from '../images/star_still.png';
 import starSpinning from '../images/star_spinning.gif';
 import compareStill from '../images/compare_still.png';
@@ -97,8 +100,8 @@ return (
     <>
         <header className='header'>
             <NavLink to="/" className='store-logo'>
-                <img src="src\images\logo_img_main.png" alt="logo-img-main" className='logo-img-main' />
-                <img src="src\images\logo_img_secondary.png" alt="logo-img-secondary" className='logo-img-secondary' />
+                <img src={logoMain} alt="logo-img-main" className='logo-img-main' />
+                <img src={logoSecondary} alt="logo-img-secondary" className='logo-img-secondary' />
             </NavLink>
             <div className='header-nav'>
                 <form className="searchbar" onSubmit={handleSubmit}>
@@ -109,7 +112,7 @@ return (
                         className='search-input'
                     />
                     <button type="submit" className='search-btn'>
-                        <img src="src\images\search_icon.jpg" alt="search-icon" className='search-icon' />
+                        <img src={searchIcon} alt="search-icon" className='search-icon' />
                     </button>
                 </form>
                 <div className="product-buttons">

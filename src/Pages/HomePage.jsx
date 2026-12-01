@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import HomeBanner from "../components/HomeBanner";
 import HomeProductsDisplay from "../components/HomeProductsDisplay";
+import coolImg from "../images/cool_img.png";
+import backpackIcon from "../images/backpack_icon.png";
 
 export default function HomePage() {
     return <>
@@ -17,11 +19,11 @@ export default function HomePage() {
                 </p>
             </div>
             <div className="about-us-img-container">
-                <img src="src\images\cool_img.png" alt="Mario, Sonic and Crash doing a cool pose" className="about-us-img" />
+                <img src={coolImg} alt="Mario, Sonic and Crash doing a cool pose" className="about-us-img" />
             </div>
         </div>
         <Link to="/shop" className="home-to-shop-link">
-            <img src="src\images\backpack_icon.png" alt="backpack icon" className="backpack-icon"/>
+            <img src={backpackIcon} alt="backpack icon" className="backpack-icon"/>
             <p>Check out our inventory!</p>     
         </Link>
         <div>

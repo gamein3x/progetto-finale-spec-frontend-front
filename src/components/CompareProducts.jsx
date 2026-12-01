@@ -1,4 +1,5 @@
 import { useComparedProducts } from "../context/CompareContext";
+import getImageUrl from "../utils/getImageUrl";
 
 export default function CompareProducts() {
     const { productsToCompare, removeFromCompare } = useComparedProducts();
@@ -11,7 +12,7 @@ export default function CompareProducts() {
     const backgroundStyle = (product) => {
         return product.image
             ? {
-                backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url("${product.image}")`,
+                backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url("${getImageUrl(product.image)}")`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
             }

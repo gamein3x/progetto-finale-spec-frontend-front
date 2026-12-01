@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import nintendo64Banner from '../images/nintendo64_banner.jpg';
+import ps1Banner from '../images/ps1_banner.jpg';
+import gameboyBanner from '../images/gameboy_banner.jpg';
 
 const slides = [
-    { img: "src/images/nintendo64_banner.jpg", title: "Nintendo 64", search: "Nintendo 64" },
-    { img: "src/images/ps1_banner.jpg", title: "PlayStation", search: "PlayStation" },
-    { img: "src/images/gameboy_banner.jpg", title: "Gameboy", search: "Gameboy" },
+    { img: nintendo64Banner, title: "Nintendo 64", search: "Nintendo 64" },
+    { img: ps1Banner, title: "PlayStation", search: "PlayStation" },
+    { img: gameboyBanner, title: "Gameboy", search: "Gameboy" },
 ];
 
 export default function HomeBanner() {

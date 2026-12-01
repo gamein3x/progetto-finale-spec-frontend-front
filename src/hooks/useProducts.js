@@ -1,16 +1,20 @@
 import { useState, useEffect } from "react";
+import { getStaticList, getStaticProduct } from "../utils/staticApi";
 
+// se VITE_API_URL è vuota (es. su GitHub Pages) si usano i dati statici
 const { VITE_API_URL } = import.meta.env;
 
 export default function useProducts() {
     const [products, setProducts] = useState([]);
 
-    function fetchConsoles(query = "") {
+    async function fetchConsoles(query = "") {
+        if (!VITE_API_URL) return getStaticList("console", query);
         return fetch(`${VITE_API_URL}/consoles${query}`)
             .then(res => res.json())
     };
 
-    function fetchVideogames(query = "") {
+    async function fetchVideogames(query = "") {
+        if (!VITE_API_URL) return getStaticList("videogame", query);
         return fetch(`${VITE_API_URL}/videogames${query}`)
             .then(res => res.json())
     };
@@ -29,6 +33,7 @@ export default function useProducts() {
     }
 
     async function fetchProduct(type, id) {
+        if (!VITE_API_URL) return getStaticProduct(type, id);
         const res = await fetch(`${VITE_API_URL}/${type}s/${id}`);
         const data = await res.json();
         if (!data.success) throw new Error(data.message);
@@ -49,6 +54,7 @@ export default function useProducts() {
 
             const results = await Promise.allSettled(
                 list.map(item => fetchProduct(item.type, item.id)));
+                
             return results.map((result, i) => {
                 if (result.status === "fulfilled") {
                     return { ...list[i], ...result.value, type: list[i].type };
